@@ -1,0 +1,283 @@
+{
+  "stage4_benchmark": {
+    "name": "Ens1_E04_E06",
+    "selected_weights_per_fold": [
+      0.25,
+      0.25,
+      0.2,
+      0.25,
+      0.25
+    ],
+    "mean_fold_balanced_accuracy": 0.37964,
+    "std_fold_balanced_accuracy": 0.01752,
+    "overall_balanced_accuracy": 0.37966,
+    "overall_macro_f1": 0.36551,
+    "overall_accuracy": 0.37977,
+    "fold_metrics": [
+      {
+        "fold": 1,
+        "selected_weight_A": 0.25,
+        "val_balanced_accuracy": 0.37043,
+        "val_macro_f1": 0.35283
+      },
+      {
+        "fold": 2,
+        "selected_weight_A": 0.25,
+        "val_balanced_accuracy": 0.38889,
+        "val_macro_f1": 0.37913
+      },
+      {
+        "fold": 3,
+        "selected_weight_A": 0.2,
+        "val_balanced_accuracy": 0.38333,
+        "val_macro_f1": 0.37106
+      },
+      {
+        "fold": 4,
+        "selected_weight_A": 0.25,
+        "val_balanced_accuracy": 0.35185,
+        "val_macro_f1": 0.33778
+      },
+      {
+        "fold": 5,
+        "selected_weight_A": 0.25,
+        "val_balanced_accuracy": 0.4037,
+        "val_macro_f1": 0.38288
+      }
+    ]
+  },
+  "e15_distilbert": {
+    "exp_id": "E15",
+    "model_architecture": "DistilBERT (distilbert-base-uncased)",
+    "max_length": 384,
+    "batch_size": 16,
+    "learning_rate": 3e-05,
+    "epochs": 3,
+    "precision": "fp16 (AMP)",
+    "overall_balanced_accuracy": 0.23374,
+    "overall_accuracy": 0.23379,
+    "overall_macro_f1": 0.21083,
+    "mean_fold_balanced_accuracy": 0.23373,
+    "std_fold_balanced_accuracy": 0.02511,
+    "runtime_seconds": 1029.91,
+    "peak_vram_mb": 2132.98,
+    "fold_metrics": [
+      {
+        "fold": 1,
+        "best_epoch": 3,
+        "balanced_accuracy": 0.26679,
+        "accuracy": 0.26716,
+        "macro_f1": 0.24104,
+        "duration_sec": 73.62,
+        "peak_vram_mb": 2096.31
+      },
+      {
+        "fold": 2,
+        "best_epoch": 3,
+        "balanced_accuracy": 0.2,
+        "accuracy": 0.2,
+        "macro_f1": 0.14578,
+        "duration_sec": 236.68,
+        "peak_vram_mb": 2128.54
+      },
+      {
+        "fold": 3,
+        "best_epoch": 2,
+        "balanced_accuracy": 0.20926,
+        "accuracy": 0.20926,
+        "macro_f1": 0.1439,
+        "duration_sec": 237.84,
+        "peak_vram_mb": 2117.55
+      },
+      {
+        "fold": 4,
+        "best_epoch": 2,
+        "balanced_accuracy": 0.24444,
+        "accuracy": 0.24444,
+        "macro_f1": 0.18861,
+        "duration_sec": 240.99,
+        "peak_vram_mb": 2123.4
+      },
+      {
+        "fold": 5,
+        "best_epoch": 3,
+        "balanced_accuracy": 0.24815,
+        "accuracy": 0.24815,
+        "macro_f1": 0.19616,
+        "duration_sec": 240.58,
+        "peak_vram_mb": 2132.98
+      }
+    ],
+    "classification_report": {
+      "claude-fable-5": {
+        "precision": 0.18666666666666668,
+        "recall": 0.09395973154362416,
+        "f1-score": 0.125,
+        "support": 149.0
+      },
+      "claude-opus-4-6": {
+        "precision": 0.3,
+        "recall": 0.44,
+        "f1-score": 0.3567567567567568,
+        "support": 150.0
+      },
+      "claude-opus-4-8": {
+        "precision": 0.23529411764705882,
+        "recall": 0.13333333333333333,
+        "f1-score": 0.1702127659574468,
+        "support": 150.0
+      },
+      "claude-opus-5": {
+        "precision": 0.285140562248996,
+        "recall": 0.47333333333333333,
+        "f1-score": 0.3558897243107769,
+        "support": 150.0
+      },
+      "claude-sonnet-5": {
+        "precision": 0.17142857142857143,
+        "recall": 0.12,
+        "f1-score": 0.1411764705882353,
+        "support": 150.0
+      },
+      "gemini-3.1-pro-preview": {
+        "precision": 0.17543859649122806,
+        "recall": 0.06666666666666667,
+        "f1-score": 0.0966183574879227,
+        "support": 150.0
+      },
+      "gemini-3.6-flash": {
+        "precision": 0.25161290322580643,
+        "recall": 0.52,
+        "f1-score": 0.3391304347826087,
+        "support": 150.0
+      },
+      "gemini-3.7-flash": {
+        "precision": 0.28484848484848485,
+        "recall": 0.31333333333333335,
+        "f1-score": 0.2984126984126984,
+        "support": 150.0
+      },
+      "gemini-3.8-flash": {
+        "precision": 0.2727272727272727,
+        "recall": 0.26,
+        "f1-score": 0.26621160409556316,
+        "support": 150.0
+      },
+      "glm-5.3": {
+        "precision": 0.14782608695652175,
+        "recall": 0.11333333333333333,
+        "f1-score": 0.12830188679245283,
+        "support": 150.0
+      },
+      "glm-5.3-flash": {
+        "precision": 0.20987654320987653,
+        "recall": 0.11333333333333333,
+        "f1-score": 0.1471861471861472,
+        "support": 150.0
+      },
+      "gpt-5.5": {
+        "precision": 0.23809523809523808,
+        "recall": 0.3,
+        "f1-score": 0.26548672566371684,
+        "support": 150.0
+      },
+      "gpt-5.6-luna": {
+        "precision": 0.16917293233082706,
+        "recall": 0.3,
+        "f1-score": 0.21634615384615385,
+        "support": 150.0
+      },
+      "gpt-5.6-sol": {
+        "precision": 0.06493506493506493,
+        "recall": 0.03333333333333333,
+        "f1-score": 0.04405286343612335,
+        "support": 150.0
+      },
+      "gpt-5.6-terra": {
+        "precision": 0.078125,
+        "recall": 0.03333333333333333,
+        "f1-score": 0.04672897196261682,
+        "support": 150.0
+      },
+      "gpt-6-astra": {
+        "precision": 0.35051546391752575,
+        "recall": 0.22666666666666666,
+        "f1-score": 0.27530364372469635,
+        "support": 150.0
+      },
+      "kimi-k3": {
+        "precision": 0.2619047619047619,
+        "recall": 0.14666666666666667,
+        "f1-score": 0.18803418803418803,
+        "support": 150.0
+      },
+      "qwen3.8-max": {
+        "precision": 0.24605678233438485,
+        "recall": 0.52,
+        "f1-score": 0.3340471092077088,
+        "support": 150.0
+      },
+      "accuracy": 0.23379029270100038,
+      "macro avg": {
+        "precision": 0.21831472494268256,
+        "recall": 0.2337385036042754,
+        "f1-score": 0.2108275834581007,
+        "support": 2699.0
+      },
+      "weighted avg": {
+        "precision": 0.21832645078865365,
+        "recall": 0.23379029270100038,
+        "f1-score": 0.2108593832296672,
+        "support": 2699.0
+      }
+    }
+  },
+  "ensemble_distilbert_ens1": {
+    "name": "Ens_DistilBERT_Ens1",
+    "description": "Probability blend of E15 (DistilBERT) + Stage 4 Champion (Ens1)",
+    "selected_weights_per_fold": [
+      0.0,
+      0.0,
+      0.9,
+      0.0,
+      0.0
+    ],
+    "mean_fold_balanced_accuracy": 0.37742,
+    "std_fold_balanced_accuracy": 0.01762,
+    "overall_balanced_accuracy": 0.37743,
+    "overall_accuracy": 0.37755,
+    "overall_macro_f1": 0.36238,
+    "fold_metrics": [
+      {
+        "fold": 1,
+        "selected_weight_distilbert": 0.0,
+        "val_balanced_accuracy": 0.37043,
+        "val_macro_f1": 0.35283
+      },
+      {
+        "fold": 2,
+        "selected_weight_distilbert": 0.0,
+        "val_balanced_accuracy": 0.38889,
+        "val_macro_f1": 0.37913
+      },
+      {
+        "fold": 3,
+        "selected_weight_distilbert": 0.9,
+        "val_balanced_accuracy": 0.37222,
+        "val_macro_f1": 0.35518
+      },
+      {
+        "fold": 4,
+        "selected_weight_distilbert": 0.0,
+        "val_balanced_accuracy": 0.35185,
+        "val_macro_f1": 0.33778
+      },
+      {
+        "fold": 5,
+        "selected_weight_distilbert": 0.0,
+        "val_balanced_accuracy": 0.4037,
+        "val_macro_f1": 0.38288
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+# Competition Data & Outputs
+data/
+outputs/
+*.parquet
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+.cache/
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Credentials & Secrets (CRITICAL)
+kaggle.json
+access_token
+*.token
+.kaggle/
+.env
+.env.*
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor settings
+.vscode/
+.idea/
+

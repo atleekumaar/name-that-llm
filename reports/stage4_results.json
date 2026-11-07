@@ -1,0 +1,684 @@
+{
+  "benchmarks": {
+    "E04": {
+      "bal_acc": 0.31041,
+      "macro_f1": 0.30271,
+      "mean_fold_bal_acc": 0.3104,
+      "std": 0.00832
+    },
+    "E06": {
+      "bal_acc": 0.34558,
+      "macro_f1": 0.33117,
+      "mean_fold_bal_acc": 0.3456,
+      "std": 0.02734
+    }
+  },
+  "task1_hyperparameter_optimization": {
+    "E09": {
+      "exp_id": "E09",
+      "description": "Logistic Regression C Tuning (Leave-One-Fold-Out Protocol)",
+      "selected_c_per_fold": [
+        8.0,
+        8.0,
+        8.0,
+        4.0,
+        8.0
+      ],
+      "c_performance_matrix": {
+        "0.25": [
+          0.2927,
+          0.313,
+          0.3333,
+          0.2648,
+          0.3111
+        ],
+        "0.5": [
+          0.313,
+          0.3241,
+          0.3518,
+          0.2704,
+          0.3315
+        ],
+        "1.0": [
+          0.3334,
+          0.3463,
+          0.3593,
+          0.2796,
+          0.3574
+        ],
+        "2.0": [
+          0.3372,
+          0.3556,
+          0.3704,
+          0.2963,
+          0.3685
+        ],
+        "4.0": [
+          0.3502,
+          0.3685,
+          0.3815,
+          0.3019,
+          0.3741
+        ],
+        "8.0": [
+          0.3464,
+          0.3759,
+          0.3796,
+          0.3148,
+          0.3685
+        ]
+      },
+      "overall_balanced_accuracy": 0.35448,
+      "overall_accuracy": 0.35458,
+      "overall_macro_f1": 0.34182,
+      "mean_fold_balanced_accuracy": 0.35447,
+      "std_fold_balanced_accuracy": 0.02872,
+      "runtime_seconds": 2030.54,
+      "peak_memory_mb": 338.26,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "selected_c": 8.0,
+          "train_folds_mean_bal_acc": 0.3597,
+          "unbiased_val_bal_acc": 0.34642,
+          "unbiased_val_macro_f1": 0.3302
+        },
+        {
+          "fold": 2,
+          "selected_c": 8.0,
+          "train_folds_mean_bal_acc": 0.3523,
+          "unbiased_val_bal_acc": 0.37593,
+          "unbiased_val_macro_f1": 0.36406
+        },
+        {
+          "fold": 3,
+          "selected_c": 8.0,
+          "train_folds_mean_bal_acc": 0.3514,
+          "unbiased_val_bal_acc": 0.37963,
+          "unbiased_val_macro_f1": 0.36795
+        },
+        {
+          "fold": 4,
+          "selected_c": 4.0,
+          "train_folds_mean_bal_acc": 0.3686,
+          "unbiased_val_bal_acc": 0.30185,
+          "unbiased_val_macro_f1": 0.29
+        },
+        {
+          "fold": 5,
+          "selected_c": 8.0,
+          "train_folds_mean_bal_acc": 0.3542,
+          "unbiased_val_bal_acc": 0.36852,
+          "unbiased_val_macro_f1": 0.35359
+        }
+      ]
+    },
+    "E10": {
+      "exp_id": "E10",
+      "description": "TF-IDF Architecture Tuning (Leave-One-Fold-Out Protocol)",
+      "selected_configs_per_fold": [
+        "cfg_char_heavy",
+        "cfg_char_heavy",
+        "cfg_char_heavy",
+        "cfg_char_heavy",
+        "cfg_char_heavy"
+      ],
+      "config_performance_matrix": {
+        "cfg_default": [
+          0.3372,
+          0.3556,
+          0.3704,
+          0.2963,
+          0.3685
+        ],
+        "cfg_expanded_char": [
+          0.3446,
+          0.3704,
+          0.3833,
+          0.313,
+          0.3722
+        ],
+        "cfg_char_heavy": [
+          0.3446,
+          0.3796,
+          0.3704,
+          0.3259,
+          0.3815
+        ]
+      },
+      "overall_balanced_accuracy": 0.36041,
+      "overall_accuracy": 0.3605,
+      "overall_macro_f1": 0.34824,
+      "mean_fold_balanced_accuracy": 0.36041,
+      "std_fold_balanced_accuracy": 0.02168,
+      "runtime_seconds": 1855.64,
+      "peak_memory_mb": 425.11,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "selected_config": "cfg_char_heavy",
+          "train_folds_mean_bal_acc": 0.3644,
+          "unbiased_val_bal_acc": 0.34464,
+          "unbiased_val_macro_f1": 0.33193
+        },
+        {
+          "fold": 2,
+          "selected_config": "cfg_char_heavy",
+          "train_folds_mean_bal_acc": 0.3556,
+          "unbiased_val_bal_acc": 0.37963,
+          "unbiased_val_macro_f1": 0.36792
+        },
+        {
+          "fold": 3,
+          "selected_config": "cfg_char_heavy",
+          "train_folds_mean_bal_acc": 0.3579,
+          "unbiased_val_bal_acc": 0.37037,
+          "unbiased_val_macro_f1": 0.35788
+        },
+        {
+          "fold": 4,
+          "selected_config": "cfg_char_heavy",
+          "train_folds_mean_bal_acc": 0.369,
+          "unbiased_val_bal_acc": 0.32593,
+          "unbiased_val_macro_f1": 0.31562
+        },
+        {
+          "fold": 5,
+          "selected_config": "cfg_char_heavy",
+          "train_folds_mean_bal_acc": 0.3551,
+          "unbiased_val_bal_acc": 0.38148,
+          "unbiased_val_macro_f1": 0.36595
+        }
+      ]
+    },
+    "E11": {
+      "exp_id": "E11",
+      "description": "Stylometric Scaling Strategy & Weight Optimization",
+      "selected_strategies_per_fold": [
+        "minmax_x1.0",
+        "minmax_x1.0",
+        "minmax_x1.0",
+        "minmax_x1.0",
+        "minmax_x1.0"
+      ],
+      "strategy_performance_matrix": {
+        "standard_x1.0": [
+          0.3372,
+          0.3556,
+          0.3704,
+          0.2963,
+          0.3685
+        ],
+        "standard_x1.5": [
+          0.3372,
+          0.35,
+          0.3667,
+          0.3019,
+          0.3722
+        ],
+        "robust_x1.0": [
+          0.3465,
+          0.3444,
+          0.363,
+          0.3093,
+          0.3667
+        ],
+        "minmax_x1.0": [
+          0.3316,
+          0.3741,
+          0.3963,
+          0.3426,
+          0.3796
+        ]
+      },
+      "overall_balanced_accuracy": 0.36485,
+      "overall_accuracy": 0.36495,
+      "overall_macro_f1": 0.34936,
+      "mean_fold_balanced_accuracy": 0.36484,
+      "std_fold_balanced_accuracy": 0.02405,
+      "runtime_seconds": 2124.22,
+      "peak_memory_mb": 337.96,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "selected_strategy": "minmax_x1.0",
+          "train_folds_mean_bal_acc": 0.3731,
+          "unbiased_val_bal_acc": 0.33161,
+          "unbiased_val_macro_f1": 0.31614
+        },
+        {
+          "fold": 2,
+          "selected_strategy": "minmax_x1.0",
+          "train_folds_mean_bal_acc": 0.3625,
+          "unbiased_val_bal_acc": 0.37407,
+          "unbiased_val_macro_f1": 0.35839
+        },
+        {
+          "fold": 3,
+          "selected_strategy": "minmax_x1.0",
+          "train_folds_mean_bal_acc": 0.357,
+          "unbiased_val_bal_acc": 0.3963,
+          "unbiased_val_macro_f1": 0.38349
+        },
+        {
+          "fold": 4,
+          "selected_strategy": "minmax_x1.0",
+          "train_folds_mean_bal_acc": 0.3704,
+          "unbiased_val_bal_acc": 0.34259,
+          "unbiased_val_macro_f1": 0.32704
+        },
+        {
+          "fold": 5,
+          "selected_strategy": "minmax_x1.0",
+          "train_folds_mean_bal_acc": 0.3611,
+          "unbiased_val_bal_acc": 0.37963,
+          "unbiased_val_macro_f1": 0.35865
+        }
+      ]
+    }
+  },
+  "task2_feature_ablation": {
+    "A01_Word_Only": {
+      "ablation_id": "A01_Word_Only",
+      "description": "Word TF-IDF (1-2) Only",
+      "mean_fold_balanced_accuracy": 0.2819,
+      "std_fold_balanced_accuracy": 0.01507,
+      "overall_balanced_accuracy": 0.28187,
+      "overall_macro_f1": 0.26874,
+      "overall_accuracy": 0.28196,
+      "runtime_seconds": 19.2,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "balanced_accuracy": 0.25766,
+          "macro_f1": 0.24295
+        },
+        {
+          "fold": 2,
+          "balanced_accuracy": 0.28333,
+          "macro_f1": 0.26621
+        },
+        {
+          "fold": 3,
+          "balanced_accuracy": 0.3,
+          "macro_f1": 0.28975
+        },
+        {
+          "fold": 4,
+          "balanced_accuracy": 0.27407,
+          "macro_f1": 0.26206
+        },
+        {
+          "fold": 5,
+          "balanced_accuracy": 0.29444,
+          "macro_f1": 0.28127
+        }
+      ]
+    },
+    "A02_Char_Only": {
+      "ablation_id": "A02_Char_Only",
+      "description": "Char TF-IDF (3-5) Only",
+      "mean_fold_balanced_accuracy": 0.31115,
+      "std_fold_balanced_accuracy": 0.00563,
+      "overall_balanced_accuracy": 0.31116,
+      "overall_macro_f1": 0.30039,
+      "overall_accuracy": 0.31123,
+      "runtime_seconds": 117.35,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "balanced_accuracy": 0.31315,
+          "macro_f1": 0.29546
+        },
+        {
+          "fold": 2,
+          "balanced_accuracy": 0.31852,
+          "macro_f1": 0.3066
+        },
+        {
+          "fold": 3,
+          "balanced_accuracy": 0.3037,
+          "macro_f1": 0.29769
+        },
+        {
+          "fold": 4,
+          "balanced_accuracy": 0.31481,
+          "macro_f1": 0.30569
+        },
+        {
+          "fold": 5,
+          "balanced_accuracy": 0.30556,
+          "macro_f1": 0.2928
+        }
+      ]
+    },
+    "A03_Sty_Only": {
+      "ablation_id": "A03_Sty_Only",
+      "description": "Stylometry (47 metrics) Only",
+      "mean_fold_balanced_accuracy": 0.28816,
+      "std_fold_balanced_accuracy": 0.02541,
+      "overall_balanced_accuracy": 0.28817,
+      "overall_macro_f1": 0.27347,
+      "overall_accuracy": 0.28825,
+      "runtime_seconds": 3.22,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "balanced_accuracy": 0.30192,
+          "macro_f1": 0.28758
+        },
+        {
+          "fold": 2,
+          "balanced_accuracy": 0.28889,
+          "macro_f1": 0.2749
+        },
+        {
+          "fold": 3,
+          "balanced_accuracy": 0.30741,
+          "macro_f1": 0.29157
+        },
+        {
+          "fold": 4,
+          "balanced_accuracy": 0.23889,
+          "macro_f1": 0.22596
+        },
+        {
+          "fold": 5,
+          "balanced_accuracy": 0.3037,
+          "macro_f1": 0.28523
+        }
+      ]
+    },
+    "A04_Word_Char": {
+      "ablation_id": "A04_Word_Char",
+      "description": "Word + Char TF-IDF (E04 baseline)",
+      "mean_fold_balanced_accuracy": 0.3104,
+      "std_fold_balanced_accuracy": 0.00832,
+      "overall_balanced_accuracy": 0.31041,
+      "overall_macro_f1": 0.30271,
+      "overall_accuracy": 0.31049,
+      "runtime_seconds": 89.3,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "balanced_accuracy": 0.30568,
+          "macro_f1": 0.28452
+        },
+        {
+          "fold": 2,
+          "balanced_accuracy": 0.31852,
+          "macro_f1": 0.30928
+        },
+        {
+          "fold": 3,
+          "balanced_accuracy": 0.2963,
+          "macro_f1": 0.29336
+        },
+        {
+          "fold": 4,
+          "balanced_accuracy": 0.31481,
+          "macro_f1": 0.30394
+        },
+        {
+          "fold": 5,
+          "balanced_accuracy": 0.31667,
+          "macro_f1": 0.30977
+        }
+      ]
+    },
+    "A05_Word_Sty": {
+      "ablation_id": "A05_Word_Sty",
+      "description": "Word TF-IDF + Stylometry",
+      "mean_fold_balanced_accuracy": 0.32445,
+      "std_fold_balanced_accuracy": 0.02924,
+      "overall_balanced_accuracy": 0.32446,
+      "overall_macro_f1": 0.30844,
+      "overall_accuracy": 0.32456,
+      "runtime_seconds": 75.21,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "balanced_accuracy": 0.32043,
+          "macro_f1": 0.30348
+        },
+        {
+          "fold": 2,
+          "balanced_accuracy": 0.33333,
+          "macro_f1": 0.31923
+        },
+        {
+          "fold": 3,
+          "balanced_accuracy": 0.34444,
+          "macro_f1": 0.32929
+        },
+        {
+          "fold": 4,
+          "balanced_accuracy": 0.27037,
+          "macro_f1": 0.25335
+        },
+        {
+          "fold": 5,
+          "balanced_accuracy": 0.3537,
+          "macro_f1": 0.33344
+        }
+      ]
+    },
+    "A06_Char_Sty": {
+      "ablation_id": "A06_Char_Sty",
+      "description": "Char TF-IDF + Stylometry",
+      "mean_fold_balanced_accuracy": 0.33373,
+      "std_fold_balanced_accuracy": 0.02733,
+      "overall_balanced_accuracy": 0.33373,
+      "overall_macro_f1": 0.31925,
+      "overall_accuracy": 0.33383,
+      "runtime_seconds": 329.53,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "balanced_accuracy": 0.33346,
+          "macro_f1": 0.3187
+        },
+        {
+          "fold": 2,
+          "balanced_accuracy": 0.34444,
+          "macro_f1": 0.33155
+        },
+        {
+          "fold": 3,
+          "balanced_accuracy": 0.35185,
+          "macro_f1": 0.33721
+        },
+        {
+          "fold": 4,
+          "balanced_accuracy": 0.28148,
+          "macro_f1": 0.26511
+        },
+        {
+          "fold": 5,
+          "balanced_accuracy": 0.35741,
+          "macro_f1": 0.33988
+        }
+      ]
+    },
+    "A07_All_Features": {
+      "ablation_id": "A07_All_Features",
+      "description": "Word + Char + Stylometry (E06 architecture)",
+      "mean_fold_balanced_accuracy": 0.3456,
+      "std_fold_balanced_accuracy": 0.02734,
+      "overall_balanced_accuracy": 0.34558,
+      "overall_macro_f1": 0.33117,
+      "overall_accuracy": 0.34568,
+      "runtime_seconds": 407.6,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "balanced_accuracy": 0.33723,
+          "macro_f1": 0.32113
+        },
+        {
+          "fold": 2,
+          "balanced_accuracy": 0.35556,
+          "macro_f1": 0.34406
+        },
+        {
+          "fold": 3,
+          "balanced_accuracy": 0.37037,
+          "macro_f1": 0.35625
+        },
+        {
+          "fold": 4,
+          "balanced_accuracy": 0.2963,
+          "macro_f1": 0.28216
+        },
+        {
+          "fold": 5,
+          "balanced_accuracy": 0.36852,
+          "macro_f1": 0.35015
+        }
+      ]
+    }
+  },
+  "task3_ensembles": {
+    "Ens1_E04_E06": {
+      "name": "Ens1_E04_E06",
+      "selected_weights_per_fold": [
+        0.25,
+        0.25,
+        0.2,
+        0.25,
+        0.25
+      ],
+      "mean_fold_balanced_accuracy": 0.37964,
+      "std_fold_balanced_accuracy": 0.01752,
+      "overall_balanced_accuracy": 0.37966,
+      "overall_macro_f1": 0.36551,
+      "overall_accuracy": 0.37977,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "selected_weight_A": 0.25,
+          "val_balanced_accuracy": 0.37043,
+          "val_macro_f1": 0.35283
+        },
+        {
+          "fold": 2,
+          "selected_weight_A": 0.25,
+          "val_balanced_accuracy": 0.38889,
+          "val_macro_f1": 0.37913
+        },
+        {
+          "fold": 3,
+          "selected_weight_A": 0.2,
+          "val_balanced_accuracy": 0.38333,
+          "val_macro_f1": 0.37106
+        },
+        {
+          "fold": 4,
+          "selected_weight_A": 0.25,
+          "val_balanced_accuracy": 0.35185,
+          "val_macro_f1": 0.33778
+        },
+        {
+          "fold": 5,
+          "selected_weight_A": 0.25,
+          "val_balanced_accuracy": 0.4037,
+          "val_macro_f1": 0.38288
+        }
+      ]
+    },
+    "Ens2_E02_E06": {
+      "name": "Ens2_E02_E06",
+      "selected_weights_per_fold": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mean_fold_balanced_accuracy": 0.37705,
+      "std_fold_balanced_accuracy": 0.01897,
+      "overall_balanced_accuracy": 0.37707,
+      "overall_macro_f1": 0.36229,
+      "overall_accuracy": 0.37718,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "selected_weight_A": 0.1,
+          "val_balanced_accuracy": 0.36488,
+          "val_macro_f1": 0.34645
+        },
+        {
+          "fold": 2,
+          "selected_weight_A": 0.1,
+          "val_balanced_accuracy": 0.38333,
+          "val_macro_f1": 0.37332
+        },
+        {
+          "fold": 3,
+          "selected_weight_A": 0.1,
+          "val_balanced_accuracy": 0.38519,
+          "val_macro_f1": 0.37111
+        },
+        {
+          "fold": 4,
+          "selected_weight_A": 0.1,
+          "val_balanced_accuracy": 0.34815,
+          "val_macro_f1": 0.32972
+        },
+        {
+          "fold": 5,
+          "selected_weight_A": 0.1,
+          "val_balanced_accuracy": 0.4037,
+          "val_macro_f1": 0.38696
+        }
+      ]
+    },
+    "Ens3_E07_E06": {
+      "name": "Ens3_E07_E06",
+      "selected_weights_per_fold": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "mean_fold_balanced_accuracy": 0.34743,
+      "std_fold_balanced_accuracy": 0.02659,
+      "overall_balanced_accuracy": 0.34743,
+      "overall_macro_f1": 0.33173,
+      "overall_accuracy": 0.34754,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "selected_weight_A": 0.9,
+          "val_balanced_accuracy": 0.34272,
+          "val_macro_f1": 0.32737
+        },
+        {
+          "fold": 2,
+          "selected_weight_A": 0.9,
+          "val_balanced_accuracy": 0.35741,
+          "val_macro_f1": 0.34101
+        },
+        {
+          "fold": 3,
+          "selected_weight_A": 0.9,
+          "val_balanced_accuracy": 0.37222,
+          "val_macro_f1": 0.35718
+        },
+        {
+          "fold": 4,
+          "selected_weight_A": 0.9,
+          "val_balanced_accuracy": 0.29815,
+          "val_macro_f1": 0.28156
+        },
+        {
+          "fold": 5,
+          "selected_weight_A": 0.9,
+          "val_balanced_accuracy": 0.36667,
+          "val_macro_f1": 0.34622
+        }
+      ]
+    }
+  }
+}
