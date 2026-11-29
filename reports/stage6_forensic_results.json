@@ -1,0 +1,45 @@
+{
+  "n_style_features": 69,
+  "dual_svc_lofo_weights": [
+    0.4,
+    0.45,
+    0.4,
+    0.35000000000000003,
+    0.35000000000000003
+  ],
+  "stage6_ens_lofo_weights": [
+    0.35000000000000003,
+    0.35000000000000003,
+    0.35000000000000003,
+    0.35000000000000003,
+    0.35000000000000003
+  ],
+  "runtime_sec": 383.7,
+  "experiments": {
+    "E18-A_Typographic_LogReg": {
+      "balanced_accuracy": 0.34411,
+      "macro_f1": 0.32808,
+      "accuracy": 0.3442
+    },
+    "E18-B1_Word_Calibrated_SVC": {
+      "balanced_accuracy": 0.21778,
+      "macro_f1": 0.15808,
+      "accuracy": 0.21786
+    },
+    "E18-B2_Char_Typo_Calibrated_SVC": {
+      "balanced_accuracy": 0.34334,
+      "macro_f1": 0.30437,
+      "accuracy": 0.34346
+    },
+    "E18-B_Dual_SVC_LOFO": {
+      "balanced_accuracy": 0.34852,
+      "macro_f1": 0.30545,
+      "accuracy": 0.34865
+    },
+    "E18-Ens_TypoLogReg_plus_DualSVC_LOFO": {
+      "balanced_accuracy": 0.36077,
+      "macro_f1": 0.33168,
+      "accuracy": 0.36087
+    }
+  }
+}

@@ -85,3 +85,25 @@ def test_tfidf_svd_stylometry_transformer():
     assert res.shape[1] == 2 + len(StylometricFeatureExtractor().fit(texts).feature_names_)
     assert not np.isnan(res).any()
 
+
+def test_typographic_invariants_extractor():
+    texts = [
+        "Here’s a “curly” quote example—with an em dash and… ellipsis.",
+        "Here's a \"straight\" quote example -- with double hyphen.",
+    ]
+    base_ext = StylometricFeatureExtractor(include_typographic_invariants=False)
+    typo_ext = StylometricFeatureExtractor(include_typographic_invariants=True)
+
+    base_feats = base_ext.fit_transform(texts)
+    typo_feats = typo_ext.fit_transform(texts)
+
+    assert base_feats.shape[1] == 47
+    assert typo_feats.shape[1] > 47
+    names = typo_ext.get_feature_names_out().tolist()
+    assert typo_feats[0, names.index("has_em_dash")] == 1.0
+    assert typo_feats[0, names.index("has_curly_single")] == 1.0
+    assert typo_feats[0, names.index("has_curly_double")] == 1.0
+    assert typo_feats[1, names.index("has_straight_quotes")] == 1.0
+    assert typo_feats[1, names.index("has_em_dash")] == 0.0
+
+

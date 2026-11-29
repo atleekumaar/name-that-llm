@@ -6,6 +6,7 @@ whitespace, and markdown formatting patterns.
 
 import re
 import string
+from collections import Counter
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -17,7 +18,8 @@ class StylometricFeatureExtractor(BaseEstimator, TransformerMixin):
     Designed for zero data leakage: computes purely instance-level properties.
     """
 
-    def __init__(self):
+    def __init__(self, include_typographic_invariants: bool = False):
+        self.include_typographic_invariants = include_typographic_invariants
         self.feature_names_ = []
 
     def fit(self, X, y=None):
@@ -78,8 +80,8 @@ class StylometricFeatureExtractor(BaseEstimator, TransformerMixin):
         ttr = unique_words / safe_word  # Type-Token Ratio
         
         # Hapax legomena (words occurring exactly once)
-        word_freqs = pd.Series(lower_words).value_counts() if lower_words else pd.Series(dtype=int)
-        hapax_count = (word_freqs == 1).sum() if not word_freqs.empty else 0
+        word_freqs = Counter(lower_words)
+        hapax_count = sum(1 for c in word_freqs.values() if c == 1)
         hapax_ratio = hapax_count / safe_word
 
         # Punctuation frequencies
@@ -197,6 +199,49 @@ class StylometricFeatureExtractor(BaseEstimator, TransformerMixin):
             "md_quotes": float(md_quotes),
             "md_horizontal_rules": float(md_horizontal_rules),
         }
+
+        if self.include_typographic_invariants:
+            curly_single = text.count("\u2019") + text.count("\u2018")
+            curly_double = text.count("\u201c") + text.count("\u201d")
+            straight_single = punct_counts["single_quote"]
+            straight_double = punct_counts["double_quote"]
+            em_dash_only = text.count("\u2014")
+            en_dash_only = text.count("\u2013")
+            double_hyphen = text.count("--")
+            unicode_ellipsis = text.count("\u2026")
+            per_100w = 100.0 / safe_word
+
+            total_curly = curly_single + curly_double
+            total_straight = straight_single + straight_double
+
+            features.update({
+                # Curly vs straight typographic habits (per 100 words + ratios)
+                "curly_single_per100w": curly_single * per_100w,
+                "curly_double_per100w": curly_double * per_100w,
+                "straight_single_per100w": straight_single * per_100w,
+                "straight_double_per100w": straight_double * per_100w,
+                "curly_vs_straight_ratio": total_curly / max(1, total_curly + total_straight),
+                # Dash & ellipsis separation
+                "em_dash_only_per100w": em_dash_only * per_100w,
+                "en_dash_only_per100w": en_dash_only * per_100w,
+                "double_hyphen_per100w": double_hyphen * per_100w,
+                "unicode_ellipsis_per100w": unicode_ellipsis * per_100w,
+                # Length-invariant per-100-words markdown rates
+                "md_bold_per100w": md_bold * per_100w,
+                "md_italic_per100w": md_italic * per_100w,
+                "md_headers_per100w": md_headers * per_100w,
+                "md_bullet_hyphens_per100w": md_bullet_hyphens * per_100w,
+                "md_bullet_stars_per100w": md_bullet_stars * per_100w,
+                "md_numbered_per100w": md_numbered_lists * per_100w,
+                "md_code_inline_per100w": md_code_inline * per_100w,
+                "double_newline_per100w": double_newline_count * per_100w,
+                # Binary typographic invariant flags
+                "has_em_dash": float(em_dash_only > 0),
+                "has_curly_single": float(curly_single > 0),
+                "has_curly_double": float(curly_double > 0),
+                "has_straight_quotes": float(total_straight > 0),
+                "has_unicode_ellipsis": float(unicode_ellipsis > 0),
+            })
 
         return features
 
