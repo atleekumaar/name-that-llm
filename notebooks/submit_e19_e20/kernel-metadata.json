@@ -1,0 +1,24 @@
+{
+  "id": "atulshukla2072/name-that-llm-e19-e20-offline-submit",
+  "title": "Name That LLM E19+E20 Offline Submit",
+  "code_file": "kaggle_submit_e19_e20.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "crtproduction/name-that-llm-open-pool"
+  ],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "kernel_sources": [
+    "atulshukla2072/name-that-llm-e20-qlora-reader",
+    "atulshukla2072/name-that-llm-e20-qlora-f4-f5"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen2.5/transformers/3b/1"
+  ]
+}

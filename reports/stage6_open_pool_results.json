@@ -1,0 +1,158 @@
+{
+  "open_pool_rows": 238750,
+  "official_rows": 2699,
+  "feature_dim": 110069,
+  "lofo_blend_weights": [
+    0.9,
+    0.9,
+    0.7000000000000001,
+    0.9,
+    0.55
+  ],
+  "runtime_sec": 1139.54,
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "peak_vram_reserved_mb": 1060.0,
+    "max_gpu_temp_c": 72
+  },
+  "experiments": {
+    "E19-A_GPU_Linear_OpenPool": {
+      "balanced_accuracy": 0.49895,
+      "macro_f1": 0.4915,
+      "accuracy": 0.49907
+    },
+    "E19-B_GPU_MLP_OpenPool": {
+      "balanced_accuracy": 0.49455,
+      "macro_f1": 0.49064,
+      "accuracy": 0.49463
+    },
+    "E19-Ens_GPU_Linear_MLP_LOFO": {
+      "balanced_accuracy": 0.49822,
+      "macro_f1": 0.49086,
+      "accuracy": 0.49833
+    }
+  },
+  "best_classification_report": {
+    "claude-fable-5": {
+      "precision": 0.2702702702702703,
+      "recall": 0.20134228187919462,
+      "f1-score": 0.23076923076923078,
+      "support": 149.0
+    },
+    "claude-opus-4-6": {
+      "precision": 0.6726190476190477,
+      "recall": 0.7533333333333333,
+      "f1-score": 0.710691823899371,
+      "support": 150.0
+    },
+    "claude-opus-4-8": {
+      "precision": 0.4888888888888889,
+      "recall": 0.44,
+      "f1-score": 0.4631578947368421,
+      "support": 150.0
+    },
+    "claude-opus-5": {
+      "precision": 0.6604938271604939,
+      "recall": 0.7133333333333334,
+      "f1-score": 0.6858974358974359,
+      "support": 150.0
+    },
+    "claude-sonnet-5": {
+      "precision": 0.5176470588235295,
+      "recall": 0.5866666666666667,
+      "f1-score": 0.55,
+      "support": 150.0
+    },
+    "gemini-3.1-pro-preview": {
+      "precision": 0.8482758620689655,
+      "recall": 0.82,
+      "f1-score": 0.8338983050847457,
+      "support": 150.0
+    },
+    "gemini-3.6-flash": {
+      "precision": 0.6459627329192547,
+      "recall": 0.6933333333333334,
+      "f1-score": 0.6688102893890675,
+      "support": 150.0
+    },
+    "gemini-3.7-flash": {
+      "precision": 0.41346153846153844,
+      "recall": 0.2866666666666667,
+      "f1-score": 0.33858267716535434,
+      "support": 150.0
+    },
+    "gemini-3.8-flash": {
+      "precision": 0.4311111111111111,
+      "recall": 0.6466666666666666,
+      "f1-score": 0.5173333333333333,
+      "support": 150.0
+    },
+    "glm-5.3": {
+      "precision": 0.2403846153846154,
+      "recall": 0.16666666666666666,
+      "f1-score": 0.1968503937007874,
+      "support": 150.0
+    },
+    "glm-5.3-flash": {
+      "precision": 0.30434782608695654,
+      "recall": 0.32666666666666666,
+      "f1-score": 0.31511254019292606,
+      "support": 150.0
+    },
+    "gpt-5.5": {
+      "precision": 0.5285714285714286,
+      "recall": 0.49333333333333335,
+      "f1-score": 0.5103448275862069,
+      "support": 150.0
+    },
+    "gpt-5.6-luna": {
+      "precision": 0.46938775510204084,
+      "recall": 0.46,
+      "f1-score": 0.46464646464646464,
+      "support": 150.0
+    },
+    "gpt-5.6-sol": {
+      "precision": 0.4090909090909091,
+      "recall": 0.36,
+      "f1-score": 0.3829787234042553,
+      "support": 150.0
+    },
+    "gpt-5.6-terra": {
+      "precision": 0.43356643356643354,
+      "recall": 0.41333333333333333,
+      "f1-score": 0.4232081911262799,
+      "support": 150.0
+    },
+    "gpt-6-astra": {
+      "precision": 0.725925925925926,
+      "recall": 0.6533333333333333,
+      "f1-score": 0.6877192982456141,
+      "support": 150.0
+    },
+    "kimi-k3": {
+      "precision": 0.2848101265822785,
+      "recall": 0.3,
+      "f1-score": 0.2922077922077922,
+      "support": 150.0
+    },
+    "qwen3.8-max": {
+      "precision": 0.494949494949495,
+      "recall": 0.6533333333333333,
+      "f1-score": 0.5632183908045977,
+      "support": 150.0
+    },
+    "accuracy": 0.49833271582067434,
+    "macro avg": {
+      "precision": 0.4910980473657324,
+      "recall": 0.498222719363659,
+      "f1-score": 0.49085708956612817,
+      "support": 2699.0
+    },
+    "weighted avg": {
+      "precision": 0.49117986573442285,
+      "recall": 0.49833271582067434,
+      "f1-score": 0.49095345409328506,
+      "support": 2699.0
+    }
+  }
+}
