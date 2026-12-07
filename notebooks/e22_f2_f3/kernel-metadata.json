@@ -1,0 +1,20 @@
+{
+  "id": "atulshukla2072/name-that-llm-e22-modernbert-f2-f3",
+  "title": "Name That LLM E22 ModernBERT F2 F3",
+  "code_file": "kaggle_e22_f2_f3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "crtproduction/name-that-llm-open-pool"
+  ],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "kernel_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

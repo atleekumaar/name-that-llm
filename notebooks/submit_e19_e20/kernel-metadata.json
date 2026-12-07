@@ -16,7 +16,8 @@
   ],
   "kernel_sources": [
     "atulshukla2072/name-that-llm-e20-qlora-reader",
-    "atulshukla2072/name-that-llm-e20-qlora-f4-f5"
+    "atulshukla2072/name-that-llm-e20-qlora-f4-f5",
+    "atulshukla2072/name-that-llm-e22-modernbert-large"
   ],
   "model_sources": [
     "qwen-lm/qwen2.5/transformers/3b/1"
