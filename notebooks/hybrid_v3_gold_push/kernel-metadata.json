@@ -64,6 +64,6 @@
     "qwen-lm/qwen2.5/Transformers/7b/1",
     "qwen-lm/qwen2.5/Transformers/14b/1"
   ],
-  "docker_image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
   "machine_shape": "NvidiaTeslaT4"
 }
