@@ -1,0 +1,224 @@
+[
+  {
+    "source": "Stage6_OpenPool_OOF",
+    "baseline": {
+      "balanced_accuracy": 0.49822,
+      "macro_f1": 0.49086
+    },
+    "after_1c_sibling_residual": {
+      "balanced_accuracy": 0.49896,
+      "macro_f1": 0.49159
+    },
+    "after_1a_sinkhorn_lofo": {
+      "balanced_accuracy": 0.51232,
+      "macro_f1": 0.50545,
+      "selected_params": [
+        {
+          "fold": 1,
+          "damping": 0.8,
+          "temperature": 1.15
+        },
+        {
+          "fold": 2,
+          "damping": 0.8,
+          "temperature": 0.85
+        },
+        {
+          "fold": 3,
+          "damping": 0.8,
+          "temperature": 1.0
+        },
+        {
+          "fold": 4,
+          "damping": 0.8,
+          "temperature": 0.85
+        },
+        {
+          "fold": 5,
+          "damping": 0.8,
+          "temperature": 1.15
+        }
+      ]
+    },
+    "after_1b_cluster_hungarian_lofo": {
+      "balanced_accuracy": 0.52825,
+      "macro_f1": 0.52199,
+      "selected_params": [
+        {
+          "fold": 1,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 2,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 3,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 4,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 5,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        }
+      ]
+    },
+    "net_delta_bal_acc": 0.03003
+  },
+  {
+    "source": "Stage6_Forensic_OOF",
+    "baseline": {
+      "balanced_accuracy": 0.36077,
+      "macro_f1": 0.33168
+    },
+    "after_1c_sibling_residual": {
+      "balanced_accuracy": 0.3578,
+      "macro_f1": 0.32711
+    },
+    "after_1a_sinkhorn_lofo": {
+      "balanced_accuracy": 0.35817,
+      "macro_f1": 0.32927,
+      "selected_params": [
+        {
+          "fold": 1,
+          "damping": 0.8,
+          "temperature": 0.85
+        },
+        {
+          "fold": 2,
+          "damping": 0.65,
+          "temperature": 0.85
+        },
+        {
+          "fold": 3,
+          "damping": 0.0,
+          "temperature": 0.85
+        },
+        {
+          "fold": 4,
+          "damping": 0.5,
+          "temperature": 0.85
+        },
+        {
+          "fold": 5,
+          "damping": 0.0,
+          "temperature": 0.85
+        }
+      ]
+    },
+    "after_1b_cluster_hungarian_lofo": {
+      "balanced_accuracy": 0.37485,
+      "macro_f1": 0.35222,
+      "selected_params": [
+        {
+          "fold": 1,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 2,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 3,
+          "alpha": 0.25,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 4,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 5,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        }
+      ]
+    },
+    "net_delta_bal_acc": 0.01408
+  },
+  {
+    "source": "Stage5_E17_A2_OOF",
+    "baseline": {
+      "balanced_accuracy": 0.20965,
+      "macro_f1": 0.19184
+    },
+    "after_1c_sibling_residual": {
+      "balanced_accuracy": 0.22558,
+      "macro_f1": 0.20454
+    },
+    "after_1a_sinkhorn_lofo": {
+      "balanced_accuracy": 0.23188,
+      "macro_f1": 0.21345,
+      "selected_params": [
+        {
+          "fold": 1,
+          "damping": 0.0,
+          "temperature": 0.85
+        },
+        {
+          "fold": 2,
+          "damping": 0.5,
+          "temperature": 0.85
+        },
+        {
+          "fold": 3,
+          "damping": 0.5,
+          "temperature": 0.85
+        },
+        {
+          "fold": 4,
+          "damping": 0.65,
+          "temperature": 1.0
+        },
+        {
+          "fold": 5,
+          "damping": 0.5,
+          "temperature": 0.85
+        }
+      ]
+    },
+    "after_1b_cluster_hungarian_lofo": {
+      "balanced_accuracy": 0.25671,
+      "macro_f1": 0.24225,
+      "selected_params": [
+        {
+          "fold": 1,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 2,
+          "alpha": 0.25,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 3,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 4,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        },
+        {
+          "fold": 5,
+          "alpha": 0.35,
+          "margin_gate": 0.35
+        }
+      ]
+    },
+    "net_delta_bal_acc": 0.04706
+  }
+]
