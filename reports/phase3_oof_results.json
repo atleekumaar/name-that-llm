@@ -1,0 +1,61 @@
+{
+  "oofs_used": [
+    "Stage6_OpenPool",
+    "Stage6_Forensic",
+    "Stage5_E17_A2_StyleFusion"
+  ],
+  "best_single_model": "Stage6_OpenPool",
+  "best_single": {
+    "balanced_accuracy": 0.49822,
+    "macro_f1": 0.49086
+  },
+  "phase3_lr_meta": {
+    "balanced_accuracy": 0.50751,
+    "macro_f1": 0.50386
+  },
+  "phase3_hgb_meta": {
+    "balanced_accuracy": 0.49418,
+    "macro_f1": 0.49027
+  },
+  "phase3_lofo_blend": {
+    "balanced_accuracy": 0.54454,
+    "macro_f1": 0.53899,
+    "selected_weights": [
+      {
+        "fold": 1,
+        "w_single": 0.4,
+        "w_lr": 0.4,
+        "w_hgb": 0.2
+      },
+      {
+        "fold": 2,
+        "w_single": 0.4,
+        "w_lr": 0.4,
+        "w_hgb": 0.2
+      },
+      {
+        "fold": 3,
+        "w_single": 0.4,
+        "w_lr": 0.4,
+        "w_hgb": 0.2
+      },
+      {
+        "fold": 4,
+        "w_single": 0.4,
+        "w_lr": 0.4,
+        "w_hgb": 0.2
+      },
+      {
+        "fold": 5,
+        "w_single": 0.4,
+        "w_lr": 0.4,
+        "w_hgb": 0.2
+      }
+    ]
+  },
+  "phase3_calibrated_final": {
+    "balanced_accuracy": 0.55751,
+    "macro_f1": 0.55126
+  },
+  "net_gain_over_best_single": 0.05929
+}
