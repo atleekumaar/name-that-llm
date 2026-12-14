@@ -1,0 +1,6 @@
+{
+  "base_balanced_accuracy": 0.49822,
+  "v3_masked_locked_balanced_accuracy": 0.52268,
+  "v3_macro_f1": 0.5154,
+  "net_gain": 0.02446
+}
