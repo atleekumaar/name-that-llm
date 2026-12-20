@@ -1,0 +1,17 @@
+{
+  "base_bal_acc": 0.49822,
+  "step1_word_char": {
+    "cluster_ari_vs_prompt_id": 0.89,
+    "mean_within_sim": 0.3122,
+    "oof_bal_acc": 0.58714,
+    "oof_macro_f1": 0.58218,
+    "gain": 0.08892
+  },
+  "step2_multiview_svd": {
+    "cluster_ari_vs_prompt_id": 0.944,
+    "mean_within_sim": 0.4296,
+    "oof_bal_acc": 0.57789,
+    "oof_macro_f1": 0.57272,
+    "gain": 0.07967
+  }
+}
