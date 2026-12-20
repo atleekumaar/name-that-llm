@@ -1,0 +1,7 @@
+{
+  "base_bal_acc": 0.49822,
+  "mutual_knn_cluster_ari": 0.9762,
+  "step5_bal_acc": 0.52491,
+  "step5_macro_f1": 0.51823,
+  "net_gain": 0.02669
+}
