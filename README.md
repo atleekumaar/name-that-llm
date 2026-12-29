@@ -1,37 +1,51 @@
-# Name That LLM — Competitive NLP Research & Modeling
+# Name That LLM — Competitive NLP, QLoRA & Forensic Attribution Suite
 
-Production-grade, leak-free machine learning and deep learning suite for the Kaggle **Name That LLM** competition.
+![Competition](https://img.shields.io/badge/Kaggle-Name%20That%20LLM-20BEFF?style=flat-square&logo=kaggle)
+![Best Public LB](https://img.shields.io/badge/Best%20Public%20LB-0.768-success?style=flat-square)
+![Validation](https://img.shields.io/badge/CV-5--Fold%20StratifiedGroupKFold-blue?style=flat-square)
+![Stack](https://img.shields.io/badge/Stack-PyTorch%20%7C%20QLoRA%20%7C%20CUDA%20Sparse%20%7C%20Scikit--Learn-orange?style=flat-square)
 
-## 📌 Competition Overview
+Production-grade, leak-free research and modeling repository for the Kaggle **Name That LLM** competition — classifying which of **18 frontier LLMs** generated a given response.
 
-The objective is to accurately predict which large language model (out of 18 candidate LLMs) generated a given response to a user prompt.
-
-* **Dataset**: 2,699 training samples, 18 target model classes, 150 prompt groups (`prompt_id`).
-* **Validation Strategy**: 5-fold `StratifiedGroupKFold` grouped strictly by `prompt_id` (`random_state=42`) ensuring **zero prompt leakage** across train/validation splits.
-
----
-
-## 🏆 Current Leaderboard & Results Summary
-
-| Stage / Model | Description | Grouped CV Balanced Acc | Macro F1 | Status |
-| :--- | :--- | :---: | :---: | :---: |
-| **Ens1 (Champion)** | **Probability Blend: E04 (TF-IDF) + E06 (TF-IDF + Stylometry)** | **37.97%** | **36.55%** | **Current Best** |
-| **E11** | MinMax Scaled Stylometry + TF-IDF (LOFO Selected) | 36.48% | 34.98% | Best Single Linear |
-| **E06** | Word/Char TF-IDF + 47 Stylometric Features + LogReg | 34.56% | 33.12% | Feature Breakthrough |
-| **E04** | Word + Char TF-IDF + Logistic Regression | 31.04% | 29.58% | Baseline Champion |
-| **E02** | Character TF-IDF (2-5 n-grams) + LinearSVC | 30.01% | 27.97% | Baseline |
-| **E03** | Word + Character TF-IDF + LinearSVC | 29.83% | 28.09% | Baseline |
-| **E01** | Word TF-IDF + LinearSVC | 28.45% | 26.54% | Initial Baseline |
-| **E15** | DistilBERT (`distilbert-base-uncased`) Fine-Tuning | 23.37% | 20.91% | Transformer Pilot |
-| **E16** | DeBERTa-v3 (`microsoft/deberta-v3-base`) Fine-Tuning | 20.34% | 18.06% | Transformer Pilot |
+Starting from a `0.353` TF-IDF + stylometry baseline, this pipeline systematically scaled through external Open Pool scaling, native GPU sparse training, 4-bit QLoRA LLM readers, masked-locked Sinkhorn calibration, and multi-view prompt-cluster consensus assignment to reach **`0.768` Public LB**.
 
 ---
 
-## 🧠 Key Insights & Methodology
+## 🏆 Leaderboard & Experimental Progression
 
-1. **Stylometry Beats Raw Semantics**: LLMs are often identifiable by stylistic signatures (sentence length variance, punctuation ratios, capitalization habits, markdown formatting quirks) rather than topic/content words. Adding 47 engineered stylometric features pushed performance from 31.04% to 34.56%.
-2. **Probability Blending**: Ensembling the purely lexical model (E04) with the stylometry-augmented model (E06) yielded a significant jump to **37.97% Balanced Accuracy**, confirming complementary decision boundaries.
-3. **Transformers Struggle Under Prompt Grouping**: Pretrained transformers (DistilBERT, DeBERTa-v3) overfit prompt-specific semantics during fine-tuning on small datasets (2.7k samples), failing to generalize as well to unseen prompts compared to regularized linear models with stylometric features.
+| Milestone / Stage | Architecture & Key Innovation | Public LB | Local 5-Fold CV |
+| :--- | :--- | :---: | :---: |
+| **Step 5 + Atlas + Consensus** | **Cross-Family Atlas + Mutual-kNN Agglomerative + Test-Time Self-Training + Temperature-Aligned Sinkhorn** | **0.768** | — |
+| **Step 4 Consensus Cluster** | Multi-Threshold Consensus Hungarian + Upper-Bounded Small-Cluster Sinkhorn | 0.764 | — |
+| **Phase 4–5 Clean Masked-Locked** | Locked GLM/GPT-5.x Classes + Masked Sinkhorn + Within-Family Structural Residual | 0.757 | — |
+| **Phase 1–3 Calibrated Stack** | Sibling Residual + OOF Meta-Stacking + HGB Burstiness Calibration | 0.744 | — |
+| **Hybrid 0730 + ModernBERT** | Multi-Expert Stack + Margin-Gated `E22` (`ModernBERT-Large 1024`) | 0.723 | — |
+| **E19 + E20 + E22 + Sinkhorn** | 5-Fold GPU Open-Pool Linear + 4-Fold `Qwen2.5-3B` QLoRA + `ModernBERT-Large` + Sinkhorn | 0.536 | — |
+| **E19 + E20 QLoRA Blend** | `E19` (5-Fold Open Pool GPU Sparse Linear) + `E20` (`Qwen2.5-3B` 4-bit QLoRA) | 0.532 | **57.22%** *(F1)* |
+| **E19 (GPU Sparse Open Pool)** | `238,750` Open Pool + `69` Typographic Invariants via `torch.sparse.mm` | — | **49.90%** |
+| **Ens1 (Official-Only Champion)** | `E04` (Word/Char TF-IDF) + `E06` (47 Stylometric Features) LOFO Blend | 0.353 | **37.97%** |
+| **E15 / E16 / E17-A2** | Small Encoder Fine-Tuning (`DistilBERT`, `DeBERTa-v3-base`, `StyleFusion`) | — | 20.34%–23.37% |
+
+---
+
+## 🧠 Core Engineering & Research Breakthroughs
+
+### 1. Leak-Free Validation & Thermal-Safe Local Training
+- **Strict Grouped CV:** All local benchmarks use 5-fold `StratifiedGroupKFold(shuffle=True, random_state=42)` grouped by `prompt_id` across `2,699` official samples (`150` prompt groups), verified for **zero prompt overlap**.
+- **Native CUDA Sparse CSR (`E19`):** Instead of slow CPU `LinearSVC` or memory-heavy dense conversion on `241k × 110k` TF-IDF matrices, `src/run_stage6_open_pool.py` uses `torch.sparse_csr_tensor` + `torch.sparse.mm` with live `nvidia-smi` thermal protection, cutting 5-fold training from ~2 hours to minutes with `<1.1 GB` VRAM.
+
+### 2. Typographic Invariants & Stylometric Fingerprinting (`69` Features)
+- `src/stylometric_features.py` captures lab-level writing habits invariant to passage truncation:
+  - **Quotation & Dash Signatures:** Curly (`’`, `“`, `”`) vs. straight (`'`, `"`) quotes, em-dash (`—`) vs. en-dash (`–`) vs. `--`, and Unicode ellipsis (`…`).
+  - **Length-Normalized Rates:** Per-100-word markdown densities (headers, bullet styles, inline/block code, bold/italic) and lexical diversity (`TTR`, hapax legomena).
+
+### 3. Multi-Family Deep Readers (`E20`–`E22`)
+- **`E20` (`Qwen2.5-3B` 4-bit QLoRA):** Trained on Kaggle `T4 x2` with balanced Open Pool sampling + `3x` official competition up-weighting, capturing subtle token rhythm missed by n-grams.
+- **`E21` (`DeBERTa-v3-Large`) & `E22` (`ModernBERT-Large 1024`):** Long-context encoder diversity trained to sharpen mid-passage attribution.
+
+### 4. Masked-Locked Calibration & Multi-View Prompt Clustering (`Phase 1–5`, `Step 2–5`)
+- **Locked-Class Protection (`src/phase4_clean_v3.py`):** Preserves high-precision locked predictions (`glm-5.3`, `glm-5.3-flash`, `gpt-5.5`, `gpt-5.6-*`) without probability drift, applying Sinkhorn calibration strictly on unlocked classes.
+- **Multi-View Similarity & Mutual-kNN (`src/step4_consensus_cluster.py`, `src/step5_mutual_knn_selftrain.py`):** Combines Word `(1,2)` TF-IDF, Char `(3,5)` TF-IDF, and dense embeddings (`Qwen3-Embedding-8B` / SVD-256) with mutual-kNN agglomerative clustering, upper-bounded Sinkhorn on small clusters, consensus Hungarian assignment on large clusters, and margin-gated test-time self-training.
 
 ---
 
@@ -40,62 +54,55 @@ The objective is to accurately predict which large language model (out of 18 can
 ```text
 name-that-llm/
 ├── src/
-│   ├── eda.py                     # Exploratory Data Analysis routines
-│   ├── features.py                # Word and character TF-IDF extractors
-│   ├── stylometric_features.py    # 47 handcrafted stylometric feature extractors
-│   ├── advanced_features.py       # SVD dimensionality reduction & pipelines
-│   ├── train.py                   # Stage 2 model training pipelines
-│   ├── validate.py                # Leak-free StratifiedGroupKFold validation
-│   ├── run_stage3.py              # Stage 3 feature extraction & benchmarking
-│   ├── run_stage4.py              # Stage 4 hyperparameter tuning & LOFO ensembling
+│   ├── eda.py                       # Exploratory data analysis & visualization
+│   ├── features.py                  # Word & character TF-IDF extractors
+│   ├── stylometric_features.py      # 69 stylometric + typographic invariant features
+│   ├── advanced_features.py         # Scaling & SVD feature pipelines
+│   ├── train.py / validate.py       # Stage 2 baselines & leak-free StratifiedGroupKFold
+│   ├── run_stage3.py / run_stage4.py# Stylometry benchmarking, LOFO tuning & Ens1 blend
+│   ├── run_stage6_forensic.py       # Dual-SVC & typographic invariant ablations
+│   ├── run_stage6_open_pool.py      # Native GPU sparse CSR training on 238k Open Pool
+│   ├── phase1_postprocess.py        # Prompt cluster discovery, Sinkhorn & sibling residual
+│   ├── phase2_stacking.py           # OOF meta-stacking
+│   ├── phase3_ensemble.py           # HGB burstiness & ensemble calibration
+│   ├── phase4_clean_v3.py           # Masked-locked Sinkhorn + multi-scale soft-Hungarian
+│   ├── step2_cluster_upgrade.py     # Prompt-cluster refinement
+│   ├── step4_consensus_cluster.py   # Multi-threshold consensus Hungarian + bounded Sinkhorn
+│   ├── step5_mutual_knn_selftrain.py# Mutual-kNN clustering + test-time self-training
 │   └── transformer/
-│       ├── dataset.py             # PyTorch Dataset with dynamic tokenization
-│       ├── models.py              # Sequence classification heads
-│       ├── train_e15.py           # DistilBERT 5-fold training pipeline
-│       └── train_e16.py           # DeBERTa-v3 5-fold training pipeline
-├── tests/
-│   ├── test_features.py           # Feature extraction unit tests
-│   ├── test_validation.py         # Grouped CV leakage & stratification tests
-│   ├── test_stage4.py             # Stage 4 reproducibility tests
-│   └── test_transformer_pipeline.py # Tokenizer and model pipeline tests
-├── reports/                       # Full benchmark logs, comparison tables, and plots
-├── inspect_data.py                # Reproducible dataset inspection utility
-├── requirements.txt               # Project dependencies
-└── README.md
+│       ├── dataset.py / models.py   # Dynamic padding & transformer wrappers
+│       ├── stylefusion.py           # DistilBERT + stylometric fusion architecture
+│       └── train_e15.py / e16 / e17 # DistilBERT, DeBERTa-v3 & thermal-safe StyleFusion
+├── notebooks/                       # Reproducible Kaggle training & offline submit notebooks
+├── tests/                           # Automated unit tests for leakage, features & clustering
+├── reports/                         # JSON metrics, comparison reports & confusion matrices
+├── inspect_data.py                  # Competition dataset inspection utility
+└── requirements.txt                 # Python dependencies
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Quickstart & Verification
 
-### 1. Installation
-Clone the repository and install dependencies:
+### 1. Environment & Data Setup
 ```bash
 git clone https://github.com/atleekumaar/name-that-llm.git
 cd name-that-llm
 pip install -r requirements.txt
-```
-
-### 2. Dataset Setup
-Download and place competition files into `data/`:
-```bash
 kaggle competitions download -c name-that-llm -p data
-# Extract train.csv, test.csv, sample_submission.parquet into data/
 ```
 
-### 3. Run Validation Tests
-Run the automated test suite to verify leak-free validation and feature stability:
+### 2. Run Automated Test Suite
+Verifies zero prompt leakage, typographic feature extraction, masked Sinkhorn, consensus clustering, and mutual-kNN self-training:
 ```bash
 python -m pytest tests/
 ```
 
-### 4. Reproduce Experiments
-* Run Stage 4 tuning & champion ensemble:
-  ```bash
-  python src/run_stage4.py
-  ```
-* Run DeBERTa-v3 transformer training:
-  ```bash
-  python src/transformer/train_e16.py
-  ```
+### 3. Reproduce Local Experiments
+```bash
+# Stage 4 Champion Baseline (Official 2.7k rows)
+python src/run_stage4.py
 
+# Stage 6B GPU-Accelerated Open Pool Training (238k+ rows)
+python src/run_stage6_open_pool.py
+```
