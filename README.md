@@ -13,6 +13,8 @@ Starting from a `0.353` TF-IDF + stylometry baseline, this pipeline systematical
 
 ## 🏆 Leaderboard & Experimental Progression
 
+![Public LB Score Progression vs Time](reports/score_progression_vs_time.png)
+
 | Milestone / Stage | Architecture & Key Innovation | Public LB | Local 5-Fold CV |
 | :--- | :--- | :---: | :---: |
 | **Step 5 + Atlas + Consensus** | **Cross-Family Atlas + Mutual-kNN Agglomerative + Test-Time Self-Training + Temperature-Aligned Sinkhorn** | **0.768** | — |
