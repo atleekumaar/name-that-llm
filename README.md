@@ -51,6 +51,20 @@ Starting from a `0.353` TF-IDF + stylometry baseline, this pipeline systematical
 
 ---
 
+## 📊 Exploratory Analysis & Diagnostic Visuals
+
+### Forensic EDA Across All 18 LLMs
+| Word Length Distribution | Character & Punctuation Signatures |
+| :---: | :---: |
+| ![Word Length Distribution](reports/eda_word_length_distribution.png) | ![Character and Punctuation EDA](reports/eda_character_and_punctuation.png) |
+
+### Model Confusion Matrices (18-Class Grouped CV)
+| Classical Baseline (`E04`: TF-IDF + LogReg) | Transformer Pilot (`E16`: DeBERTa-v3-base) |
+| :---: | :---: |
+| ![Baseline Confusion Matrix](reports/confusion_matrix.png) | ![E16 DeBERTa Confusion Matrix](reports/e16_confusion_matrix.png) |
+
+---
+
 ## 📁 Repository Structure
 
 ```text
