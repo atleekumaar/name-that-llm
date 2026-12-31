@@ -9,7 +9,12 @@
   "enable_tpu": false,
   "enable_internet": false,
   "keywords": [
-    "gpu"
+    "gpu",
+    "nlp",
+    "text-classification",
+    "ensembling",
+    "llm",
+    "transformers"
   ],
   "dataset_sources": [
     "teddybrown414/glm53-user-prefix-likelihood-ntl-train",
